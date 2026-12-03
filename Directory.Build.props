@@ -2,5 +2,11 @@
   <PropertyGroup>
     <NuExt_UseLocalProjects>true</NuExt_UseLocalProjects>
     <AccelerateBuildsInVisualStudio>true</AccelerateBuildsInVisualStudio>
+    <!--
+      The SDK turns reference assemblies on only for .NETCoreApp 5.0 and later; netstandard2.0/2.1 and
+      net4x stay at the Common targets default of false. Build acceleration needs the reference assembly of
+      every referenced project, otherwise it falls back to a full build and reports the missing outputs.
+    -->
+    <ProduceReferenceAssembly>true</ProduceReferenceAssembly>
   </PropertyGroup>
 </Project>
